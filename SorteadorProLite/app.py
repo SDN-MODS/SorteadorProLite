@@ -45,6 +45,14 @@ def add():
     c.commit(); c.close()
     return redirect("/")
 
+@app.route("/edit/<int:id>",methods=["POST"])
+def edit(id):
+    c=con()
+    c.execute("UPDATE participantes SET nome=?, telefone=?, observacao=? WHERE id=?",
+              (request.form["nome"],request.form["telefone"],request.form.get("observacao",""),id))
+    c.commit(); c.close()
+    return redirect("/")
+
 @app.route("/sortear",methods=["POST"])
 def sortear():
     premio=request.form["premio"]
